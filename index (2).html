@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.I.S.C.O Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --border-black: #000000;
+    --text-primary: #f3f1ea;
+    --text-muted: #8f8d86;
+    --accent-green: #2bd673;
+    --accent-green-dark: #1f9c53;
+    --c-rap: #e8622c;
+    --c-grime: #2ec4e0;
+    --c-mpb: #e0a83a;
+    --c-trap: #d43f8d;
+    --c-fusao: #2ea089;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  body{
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    padding: 3rem 1.5rem 5rem;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(43,214,115,0.05), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(43,214,115,0.04), transparent 40%);
+  }
+
+  header{
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+
+  .navbar{
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .search-box{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--surface);
+    border: 2px solid var(--border-black);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    flex: 1;
+    min-width: 200px;
+    max-width: 420px;
+  }
+
+  .search-box svg{
+    flex-shrink: 0;
+    color: var(--accent-green);
+  }
+
+  .search-box input{
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+
+  .search-box input::placeholder{
+    color: var(--text-muted);
+  }
+
+  .cart-btn{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: var(--surface);
+    border: 2px solid var(--border-black);
+    border-radius: 50%;
+    color: var(--text-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .cart-btn:hover{
+    border-color: var(--accent-green);
+    transform: translateY(-2px);
+  }
+
+  .cart-count{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--accent-green);
+    color: #08210f;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 999px;
+    padding: 0.28rem 0.4rem;
+    border: 2px solid var(--bg);
+  }
+
+  .title-row{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .logo{
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  .logo .platter{
+    transform-origin: 50% 55%;
+    animation: spin-logo 6s linear infinite;
+  }
+
+  @keyframes spin-logo{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+
+  h1{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  h1 .dot{ color: var(--accent-green); }
+
+  .subtitle{
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .subtitle::before,
+  .subtitle::after{
+    content: '—';
+    color: var(--accent-green);
+    margin: 0 0.6em;
+  }
+
+  main{
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .card{
+    background: var(--surface);
+    border: 2px solid var(--border-black);
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card:hover{
+    transform: translateY(-6px);
+    border-color: var(--accent-green);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+  }
+
+  .vinyl-wrap{
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 1.25rem;
+  }
+
+  .vinyl{
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 2px #000, 0 6px 14px rgba(0,0,0,0.6);
+    transition: transform 0.8s cubic-bezier(.2,.7,.3,1);
+  }
+
+  .vinyl img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card:hover .vinyl{
+    transform: rotate(180deg);
+  }
+
+  .vinyl::after{
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle at center, #0d0d0d 0px, #0d0d0d 2px, #1c1c1c 3px, #0d0d0d 5px);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #000;
+    z-index: 1;
+  }
+
+  .vinyl-center{
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--label-color, var(--accent-green));
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #000;
+    z-index: 2;
+  }
+
+  .genre-tag{
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--label-color, var(--accent-green));
+    border: 1px solid var(--label-color, var(--accent-green));
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .album-title{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+
+  .artist{
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .price{
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+
+  .price span{
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-right: 0.3rem;
+  }
+
+  .btn-escutar{
+    width: 100%;
+    background: var(--accent-green);
+    color: #08210f;
+    border: 2px solid var(--border-black);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-escutar:hover{
+    background: var(--accent-green-dark);
+    transform: scale(0.98);
+  }
+
+  footer{
+    text-align: center;
+    margin-top: 3.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 480px){
+    .grid{ grid-template-columns: 1fr; }
+    .card{ padding: 1.25rem 1rem 1rem; }
+  }
+
+  .modal-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 100;
+  }
+
+  .modal-overlay.open{
+    display: flex;
+  }
+
+  .modal-box{
+    background: var(--surface);
+    border: 2px solid var(--border-black);
+    border-radius: 12px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    position: relative;
+  }
+
+  .modal-close{
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .modal-close:hover{
+    color: var(--text-primary);
+  }
+
+  .modal-album{
+    font-family: 'Anton', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-artist{
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-actions{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .modal-btn{
+    width: 100%;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .modal-btn:hover{
+    transform: scale(0.98);
+  }
+
+  .btn-comprar{
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-black);
+  }
+
+  .btn-comprar:hover{
+    border-color: var(--text-primary);
+  }
+
+  .btn-adicionar{
+    background: var(--accent-green);
+    color: #08210f;
+    border: 2px solid var(--border-black);
+  }
+
+  .btn-adicionar:hover{
+    background: var(--accent-green-dark);
+  }
+
+  .cart-box{
+    background: var(--surface);
+    border: 2px solid var(--border-black);
+    border-radius: 12px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 420px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .cart-title{
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .cart-empty{
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    padding: 1rem 0;
+  }
+
+  .cart-item{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: var(--bg);
+    border: 2px solid var(--border-black);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cart-item img{
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info{
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cart-item-title{
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    line-height: 1.15;
+  }
+
+  .cart-item-artist{
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .cart-item-price{
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cart-remove{
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .cart-remove:hover{
+    color: var(--c-trap);
+  }
+
+  .cart-total{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid var(--border-black);
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <input type="text" id="search-input" placeholder="Buscar álbum ou artista...">
+  </div>
+
+  <button class="cart-btn" type="button" aria-label="Carrinho de compras">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9" cy="21" r="1.4" fill="currentColor"/>
+      <circle cx="18" cy="21" r="1.4" fill="currentColor"/>
+    </svg>
+    <span class="cart-count">0</span>
+  </button>
+</nav>
+
+<header>
+  <div class="title-row">
+    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="4" y="4" width="92" height="92" rx="10" fill="#141414" stroke="#000" stroke-width="3"/>
+      <g class="platter">
+        <circle cx="42" cy="52" r="30" fill="#0d0d0d" stroke="#000" stroke-width="2"/>
+        <circle cx="42" cy="52" r="24" fill="none" stroke="#242424" stroke-width="1"/>
+        <circle cx="42" cy="52" r="18" fill="none" stroke="#242424" stroke-width="1"/>
+        <circle cx="42" cy="52" r="12" fill="none" stroke="#242424" stroke-width="1"/>
+        <circle cx="42" cy="52" r="9" fill="#2bd673"/>
+        <circle cx="42" cy="52" r="2" fill="#000"/>
+      </g>
+      <circle cx="80" cy="20" r="6" fill="none" stroke="#f3f1ea" stroke-width="3"/>
+      <line x1="80" y1="26" x2="52" y2="46" stroke="#f3f1ea" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="52" cy="46" r="2.5" fill="#2bd673"/>
+    </svg>
+    <h1>D<span class="dot">.</span>I<span class="dot">.</span>S<span class="dot">.</span>C<span class="dot">.</span>O Music</h1>
+  </div>
+  <p class="subtitle">Vitrine de vinis</p>
+</header>
+
+<main>
+  <div class="grid" id="album-grid">
+
+    <article class="card" style="--label-color: var(--c-rap)">
+      <div class="vinyl-wrap"><div class="vinyl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe7ep-Alna5-ZF-IpINuNcoc5QRx5ayzEqvsGpucPKVQ&s=10" alt="Capa do álbum" loading="lazy"><span class="vinyl-center"></span></div></div>
+      <span class="genre-tag">Rap</span>
+      <h2 class="album-title">Sobrevivendo no Inferno</h2>
+      <p class="artist">Racionais Mc's</p>
+      <p class="price"><span>R$</span>780,00</p>
+      <button class="btn-escutar" type="button">ESCUTAR</button>
+    </article>
+
+    <article class="card" style="--label-color: var(--c-grime)">
+      <div class="vinyl-wrap"><div class="vinyl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSReHU9iPqwgMEkz1QPUrX94hT68iku_mUMdRzqnR9NiA&s=10" alt="Capa do álbum" loading="lazy"><span class="vinyl-center"></span></div></div>
+      <span class="genre-tag">Grime</span>
+      <h2 class="album-title">Ignorance is bliss</h2>
+      <p class="artist">Skepta</p>
+      <p class="price"><span>R$</span>592,90</p>
+      <button class="btn-escutar" type="button">ESCUTAR</button>
+    </article>
+
+    <article class="card" style="--label-color: var(--c-mpb)">
+      <div class="vinyl-wrap"><div class="vinyl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX_XosFXzfoMzOMulvX8LEmB_KuFih5reEaxlAFt5F1Q&s=10" alt="Capa do álbum" loading="lazy"><span class="vinyl-center"></span></div></div>
+      <span class="genre-tag">MPB</span>
+      <h2 class="album-title">Negro É Lindo</h2>
+      <p class="artist">Jorge Ben Jor</p>
+      <p class="price"><span>R$</span>650,00</p>
+      <button class="btn-escutar" type="button">ESCUTAR</button>
+    </article>
+
+    <article class="card" style="--label-color: var(--c-trap)">
+      <div class="vinyl-wrap"><div class="vinyl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOLBZ9vm_o5HB_wECIpCoVUa5j3jx07H2DzmlBENzxFQ&s=10" alt="Capa do álbum" loading="lazy"><span class="vinyl-center"></span></div></div>
+      <span class="genre-tag">Trap</span>
+      <h2 class="album-title">I AM MUSIC</h2>
+      <p class="artist">Playoi Carti</p>
+      <p class="price"><span>R$</span>396,51</p>
+      <button class="btn-escutar" type="button">ESCUTAR</button>
+    </article>
+
+    <article class="card" style="--label-color: var(--c-fusao)">
+      <div class="vinyl-wrap"><div class="vinyl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4O2w-uNwn1XrmyOvy9rfZMm13w_V_0Bxbp2yvH-IK_w&s=10" alt="Capa do álbum" loading="lazy"><span class="vinyl-center"></span></div></div>
+      <span class="genre-tag">BoomBap</span>
+      <h2 class="album-title">Madvillainy</h2>
+      <p class="artist">MF DOOM</p>
+      <p class="price"><span>R$</span>304,13</p>
+      <button class="btn-escutar" type="button">ESCUTAR</button>
+    </article>
+
+  </div>
+
+  <p id="no-results" style="display:none; text-align:center; color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; letter-spacing: 0.05em;">
+    Nenhum álbum em estoque corresponde à sua busca.
+  </p>
+</main>
+
+<footer>5 vinis em estoque — D.I.S.C.O Music</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">&times;</button>
+    <p class="modal-album" id="modal-album">Nome do álbum</p>
+    <p class="modal-artist" id="modal-artist">Artista</p>
+    <div class="modal-actions">
+      <button class="modal-btn btn-comprar" id="modal-comprar" type="button">COMPRAR AGORA</button>
+      <button class="modal-btn btn-adicionar" id="modal-adicionar" type="button">ADICIONAR AO CARRINHO</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cart-overlay">
+  <div class="cart-box">
+    <button class="modal-close" id="cart-close" type="button" aria-label="Fechar carrinho">&times;</button>
+    <p class="cart-title">Seu carrinho</p>
+    <div class="cart-list" id="cart-list">
+      <p class="cart-empty">Seu carrinho está vazio.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('search-input');
+  const cards = Array.from(document.querySelectorAll('#album-grid .card'));
+  const noResults = document.getElementById('no-results');
+
+  function normalizar(texto){
+    return texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function filtrarAlbuns(){
+    const termo = normalizar(searchInput.value.trim());
+    let algumVisivel = false;
+
+    cards.forEach(card => {
+      const titulo = normalizar(card.querySelector('.album-title').textContent);
+      const artista = normalizar(card.querySelector('.artist').textContent);
+      const genero = normalizar(card.querySelector('.genre-tag').textContent);
+
+      const corresponde = termo === '' ||
+        titulo.includes(termo) ||
+        artista.includes(termo) ||
+        genero.includes(termo);
+
+      card.style.display = corresponde ? '' : 'none';
+      if(corresponde) algumVisivel = true;
+    });
+
+    noResults.style.display = algumVisivel ? 'none' : 'block';
+  }
+
+  searchInput.addEventListener('input', filtrarAlbuns);
+
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalAlbum = document.getElementById('modal-album');
+  const modalArtist = document.getElementById('modal-artist');
+  const modalComprar = document.getElementById('modal-comprar');
+  const modalAdicionar = document.getElementById('modal-adicionar');
+  const modalClose = document.getElementById('modal-close');
+  const cartCount = document.querySelector('.cart-count');
+
+  let albumSelecionado = null;
+  const carrinho = [];
+
+  function abrirModal(card){
+    albumSelecionado = {
+      titulo: card.querySelector('.album-title').textContent.trim(),
+      artista: card.querySelector('.artist').textContent.trim(),
+      preco: card.querySelector('.price').textContent.trim(),
+      imagem: card.querySelector('.vinyl img').src,
+      genero: card.querySelector('.genre-tag').textContent.trim()
+    };
+    modalAlbum.textContent = albumSelecionado.titulo;
+    modalArtist.textContent = albumSelecionado.artista;
+    modalOverlay.classList.add('open');
+  }
+
+  function fecharModal(){
+    modalOverlay.classList.remove('open');
+    albumSelecionado = null;
+  }
+
+  cards.forEach(card => {
+    const botao = card.querySelector('.btn-escutar');
+    botao.addEventListener('click', () => abrirModal(card));
+  });
+
+  modalClose.addEventListener('click', fecharModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if(e.target === modalOverlay) fecharModal();
+  });
+
+  modalComprar.addEventListener('click', fecharModal);
+
+  const cartOverlay = document.getElementById('cart-overlay');
+  const cartClose = document.getElementById('cart-close');
+  const cartList = document.getElementById('cart-list');
+  const cartBtn = document.querySelector('.cart-btn');
+
+  function renderCarrinho(){
+    if(carrinho.length === 0){
+      cartList.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+      return;
+    }
+
+    const itensHtml = carrinho.map((item, index) => `
+      <div class="cart-item">
+        <img src="${item.imagem}" alt="Capa do álbum">
+        <div class="cart-item-info">
+          <p class="cart-item-title">${item.titulo}</p>
+          <p class="cart-item-artist">${item.artista}</p>
+        </div>
+        <p class="cart-item-price">${item.preco}</p>
+        <button class="cart-remove" data-index="${index}" type="button" aria-label="Remover item">&times;</button>
+      </div>
+    `).join('');
+
+    cartList.innerHTML = itensHtml;
+
+    cartList.querySelectorAll('.cart-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        carrinho.splice(Number(btn.dataset.index), 1);
+        cartCount.textContent = carrinho.length;
+        renderCarrinho();
+      });
+    });
+  }
+
+  cartBtn.addEventListener('click', () => {
+    renderCarrinho();
+    cartOverlay.classList.add('open');
+  });
+
+  cartClose.addEventListener('click', () => cartOverlay.classList.remove('open'));
+  cartOverlay.addEventListener('click', (e) => {
+    if(e.target === cartOverlay) cartOverlay.classList.remove('open');
+  });
+
+  modalAdicionar.addEventListener('click', () => {
+    if(!albumSelecionado) return;
+    carrinho.push(albumSelecionado);
+    cartCount.textContent = carrinho.length;
+    fecharModal();
+  });
+</script>
+
+</body>
+</html>
